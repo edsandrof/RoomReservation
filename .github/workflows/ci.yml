@@ -50,7 +50,7 @@ jobs:
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids i-0bcc7b2f262c6a92a \
             --document-name AWS-RunShellScript \
-            --parameters '{"commands":["set -e; git config --global --add safe.directory /opt/roomreservation/source; cd /opt/roomreservation/source; git fetch origin master; git reset --hard origin/master; docker compose up -d --build"]}' \
+            --parameters '{"commands":["set -e; cd /opt/roomreservation/source; git -c safe.directory=/opt/roomreservation/source fetch origin master; git -c safe.directory=/opt/roomreservation/source reset --hard origin/master; docker compose up -d --build"]}' \
             --query "Command.CommandId" \
             --output text)
 
